@@ -1,6 +1,6 @@
 # Sea level, from 1880 to now - Architecture and design rationale
 
-*Last updated: 2026-11-07 · commit 8a9bd36d4*
+*Last updated: 2026-12-02 · commit c2f7a6232*
 
 ## 1. Purpose and scope
 
@@ -24,28 +24,9 @@ history records the assistant as a co-author on the commits that redesigned and 
 
 ## 3. Architecture at a glance
 
-```mermaid
-graph LR
-    visitor["Visitor - web browser"]
-    app["app.py - Streamlit script"]
-    ui["src/ui.py - Streamlit page sections"]
-    charts["src/charts.py - Plotly figures"]
-    data["src/data.py - st.cache_data loaders"]
-    sources["src/sources.py - requests and parsers"]
-    analysis["src/analysis.py - NumPy, pandas, SciPy"]
-    epa["assets/data/epa-sea-level.csv - bundled 1880 to 2013 record"]
-    remote["Public data services - Colorado, PSMSL, NOAA, UHSLC, Environment Agency over HTTPS"]
+![Architecture at a glance diagram](diagrams/architecture-at-a-glance.png)
 
-    visitor -->|opens page and changes controls| ui
-    app -->|requests series from| data
-    data -->|fetches and parses through| sources
-    sources -->|downloads from| remote
-    data -->|reads| epa
-    app -->|computes techniques with| analysis
-    app -->|renders sections with| ui
-    ui -->|draws figures with| charts
-    ui -->|renders page for| visitor
-```
+Diagram source: [architecture-at-a-glance.drawio](diagrams/architecture-at-a-glance.drawio)
 
 - Every arrow into the public data services is an HTTPS request made at run time and cached for hours.
 - The bundled CSV is the only data stored in the repository.
