@@ -80,4 +80,4 @@ know nothing about ice sheets or emissions; for physically based projections see
 [IPCC Sixth Assessment Report](https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/). Monthly and daily averages hide
 tides and storm surges. UK gauge records lag by about a year.
 
-Part of [Data Flakes](https://www.data-flakes.dev/).
+Part of [Data Flakes](https://www.data-flakes.dev/). See the other [projects](https://www.data-flakes.dev/projects/).
