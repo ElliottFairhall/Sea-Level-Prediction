@@ -202,7 +202,6 @@ tests and fail in production, then show as a section warning.
 - The extrapolations are statistical only. Monthly and daily averages hide tides and storm surges. UK gauge records lag
   by about a year.
 - The Colorado fallback address names release `2026_rel2`, so it will age; discovery is the primary path.
-- `.devcontainer/devcontainer.json` launches `Main.py`, which does not exist; the entry point is `app.py`.
 - `data._safe` catches only source, value and key errors; any other exception from a parser would reach the page.
 - Rolling windows recompute the bootstrap on every rerun with no cache (not timed).
 - The `User-Agent` header identifies the app with a browser-like prefix; some services may expect a plain identifier
