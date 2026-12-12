@@ -183,7 +183,8 @@ def test_acceleration_recovers_a_known_curve() -> None:
     )
     acc = analysis.acceleration(series)
     assert acc.value == pytest.approx(1.0, abs=1e-6)
-    assert acc.low <= 1.0 <= acc.high
+    # Exact data gives a zero-width interval, so allow for floating-point error.
+    assert acc.low - 1e-6 <= 1.0 <= acc.high + 1e-6
 
 
 def test_acceleration_is_not_claimed_for_a_straight_line() -> None:
